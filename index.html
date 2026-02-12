@@ -50,19 +50,20 @@
               via Shortcut Modulation</h1>
             <div class="is-size-5 publication-authors">
               <span class="author-block">
-                <a href="https://armenjeddi.github.io/" target="_blank">Ahmadreza Jeddi</a><sup>1,2</sup>,</span>
+                <a href="https://armenjeddi.github.io/" target="_blank">Ahmadreza Jeddi</a><sup>1,2,3</sup>,</span>
 
               <span class="author-block">
                 <a href="https://marcociccone.github.io/" target="_blank">Marco Ciccone</a><sup>1,2</sup>,</span>
 
               <span class="author-block">
-                <a href="https://www.cs.toronto.edu/~taati/" target="_blank">Babak Taati</a><sup>1,2</sup>,</span>
+                <a href="https://www.cs.toronto.edu/~taati/" target="_blank">Babak Taati</a><sup>1,2,3</sup>,</span>
 
             </div>
 
             <div class="is-size-5 publication-authors">
               <span class="author-block"><sup>1</sup>University of Toronto,</span>
-              <span class="author-block"><sup>2</sup>Vector Institute</span>
+              <span class="author-block"><sup>2</sup>Vector Institute,</span>
+              <span class="author-block"><sup>3</sup>University Health Network</span>
             </div>
 
             <div class="column has-text-centered">
@@ -78,11 +79,12 @@
 
                 <!-- Code Link. -->
                 <span class="link-block">
-                  <a href="" class="external-link button is-normal is-rounded is-dark" target="_blank">
+                  <a href="https://github.com/armenjeddi/loopformer"
+                    class="external-link button is-normal is-rounded is-dark" target="_blank">
                     <span class="icon">
                       <i class="fab fa-github"></i>
                     </span>
-                    <span>Code (coming soon)</span>
+                    <span>Code</span>
                   </a>
                 </span>
 
@@ -114,10 +116,10 @@
           <img src="./static/images/method.PNG" alt="PC-GRPO method teaser">
         </figure>
 
-        <h2 class="subtitle has-text-centered">
-          <span class="dnerf">PC-GRPO</span> post-trains VLMs using supervision-free visual puzzles,
-          a difficulty-aware curriculum, and reasoning–answer consistency for stronger,
-          more reliable reasoning.
+        <h2 class="subtitle has-text-centered" style="margin-top: 1.25rem;">
+          <span class="dnerf">LoopFormer</span> turns a standard Transformer into a step-modulated looped model via
+          shortcut updates,
+          enabling adaptive compute and stronger reasoning without increasing depth.
         </h2>
       </div>
     </div>
@@ -137,48 +139,40 @@
 
   <section class="section">
     <div class="container is-max-desktop">
-
       <div class="is-centered has-text-centered">
         <div class="column">
-          <div class="content has-text-justified">
+          <div class="content has-text-justified" style="margin-top: 1rem;">
             <p>
-              GRPO-style RL post-training has made it much easier to elicit chain-of-thought reasoning in VLMs,
-              but in practice we still see two persistent clusters of issues: optimization and behavior.
-              On the optimization side, existing methods often depend on costly or noisy supervision
-              (human labels or external verifiers), and use flat, sparse reward schemes where easy and hard examples
-              contribute almost equally, leading to vanishing advantages and unstable learning. On the behavior side,
-              GRPO-tuned models tend to overthink irrelevant details, shortcut to statistically likely answers, and
-              frequently produce a final answer that contradicts their own reasoning trace—what we call reasoning–answer
-              inconsistency. The illustration below shows these failure modes on a simple visual puzzle.
+              Looped (recurrent) Transformers are an efficient alternative to deep non-shared stacks, but in practice
+              they
+              are almost always trained and evaluated with a <em>fixed</em> number of unrolls. As a result, performance
+              often collapses when running at shorter or longer depths—making looped models far less
+              <em>compute-elastic</em>
+              than they should be.
+            </p>
+
+            <p>
+              We present <strong>LoopFormer</strong>, a shortcut-modulated looped language model for
+              <em>budget-conditioned</em> inference. LoopFormer treats iterative refinement as a <em>trajectory</em> in
+              representation space and conditions each loop step on internal time <span class="math">t</span> and step
+              size
+              <span class="math">&Delta;t</span> (“jumps”), so coarser schedules can approximate fine-grained ones with
+              fewer
+              steps.
+            </p>
+
+            <p>
+              Training uses a <em>shortcut-consistency</em> objective that aligns shorter routes to the full-route final
+              representations (self-distillation within the loop). At inference, users choose a budget
+              <span class="math">M &le; L</span> and a step schedule, and LoopFormer scales smoothly with
+              compute—without
+              retraining or late-step stagnation. The following shows the train and inference algorithms:
             </p>
 
             <div class="has-text-centered">
 
               <figure class="image body-image">
-                <img src="./static/images/bunnies.PNG" alt="Failure modes in current GRPO post-training methods">
-              </figure>
-
-            </div>
-
-            <p>
-              PC-GRPO tackles these challenges with three components. First, it replaces hand-crafted supervision with a
-              puzzle-based RLVR setup using three programmatically verifiable environments—PatchFit, Rotation, and
-              Jigsaw—that provide clean, vision-centric rewards. Second, it uses a difficulty-aware curriculum that
-              upweights medium-difficulty groups to counter flat rewards and stabilize GRPO training. Third, it defines
-              a
-              Reasoning–Answer Consistency (RAC) metric and uses consistency-aware reward schemes to align the chain of
-              thought with the final answer. Together, these ingredients yield state-of-the-art results among
-              open-source,
-              supervision-free vision-centric post-training methods on Qwen2.5-VL-3B and 7B, as shown in the comparison
-              with
-              strong 7B baselines below.
-            </p>
-
-            <div class="has-text-centered">
-
-              <figure class="image body-image">
-                <img src="./static/images/spider.PNG"
-                  alt="Diagram comparing PC-GRPO with 7B baselines on 8 vision-centric benchmarks">
+                <img src="./static/images/algos.jpg" alt="LoopFormer train & inference algorithms">
               </figure>
 
             </div>
@@ -187,164 +181,128 @@
           </div>
         </div>
       </div>
-
-  </section>
-
-
-  <!--  Reasoning Answer Consistency -->
-  <section class="hero is-light is-small">
-    <div class="hero-body has-text-centered">
-      <h1 class="title is-2">
-        <span class="">Reasoning-Answer Consistency (RAC)</span>
-      </h1>
     </div>
   </section>
-
-
-
-
-  <section class="section">
-    <div class="container is-max-desktop">
-
-      <div class="is-centered has-text-centered">
-        <div class="column">
-          <div class="content has-text-justified">
-            <p>
-              Reasoning–answer inconsistency—where a model’s final answer contradicts its own chain-of-thought—has been
-              repeatedly observed in the LLM RL literature. Motivated by this, we explicitly track a Reasoning–Answer
-              Consistency (RAC) metric during puzzle post-training, using an open-source Qwen-72B judge to score the
-              alignment between rationales and answers across rollouts. The plot below visualizes how RAC evolves over
-              training alongside three other signals: reward variance, average reward, and response length.
-            </p>
-
-            <div class="has-text-centered">
-
-              <figure class="image body-image">
-                <img src="./static/images/posttraining_metrics.PNG" alt="Metrics during post-training">
-              </figure>
-
-            </div>
-
-            <p>
-              In our Jigsaw experiments, vanilla GRPO shows the worst RAC: near the end of training, answers collapse
-              while rationales diverge, leading to a sharp drop in consistency. Adding our difficulty-aware curriculum
-              already reduces this late-stage degradation, and combining it with the CARE consistency-enhancing reward
-              scheme further boosts RAC throughout training. Together, curriculum + CARE yield the highest RAC
-              trajectory
-              among all variants, aligning better reasoning traces with more reliable final answers.
-            </p>
-
-
-          </div>
-        </div>
-      </div>
-
-  </section>
-
-
-
-
-
-
-  <!-- Benchmark Auditing -->
-  <section class="hero is-light is-small">
-    <div class="hero-body has-text-centered">
-      <h1 class="title is-2">
-        <span class="">Benchmark Auditing</span>
-      </h1>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-
-      <div class="is-centered has-text-centered">
-        <div class="column">
-          <div class="content has-text-justified">
-            <p>
-              A useful byproduct of our supervision-free GRPO post-training is benchmark auditing. Because PC-GRPO never
-              relies on noisy human annotations or external verifiers, the resulting models often flag and correct
-              mislabeled
-              samples directly in the evaluation sets. Across several major vision-centric reasoning benchmarks, we find
-              that
-              noisy or questionable annotations are surprisingly common—sometimes affecting more than 10% of the
-              samples.
-            </p>
-
-            <div class="has-text-centered">
-
-              <figure class="image body-image">
-                <img src="./static/images/noise_main.PNG" alt="Examples of noise in vision benchmarks">
-              </figure>
-
-            </div>
-
-            <p>
-              We view this as a serious issue for the community and invite others to scrutinize benchmark quality
-              alongside model
-              performance. As an initial step, we experiment with an automatic auditing pipeline that uses a mix of
-              high-end VLMs
-              (e.g., GPT, Gemini, Claude) as label critics to detect and filter noisy samples, and we report results
-              under this
-              “cleaned benchmark” protocol in the paper.
-            </p>
-
-
-          </div>
-        </div>
-      </div>
-
-  </section>
-
 
 
   <!-- Main Results-->
   <section class="hero is-light is-small">
     <div class="hero-body has-text-centered">
       <h1 class="title is-2">
-        <span class="">Qwen2.5-VL 7B & 3B Performance</span>
+        <span>Main Results</span>
       </h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="is-centered has-text-centered">
+        <div class="column">
+          <div class="content has-text-justified">
+            <p>
+              The table below compares <strong>LoopFormer</strong> against a range of baselines, including
+              <em>vanilla</em> (non-looped) Transformers, <em>fixed-depth</em> looped Transformers, and adaptive
+              early-exit methods.
+            </p>
+
+            <div class="has-text-centered">
+              <figure class="image body-image">
+                <img src="./static/images/main_results.jpg"
+                  alt="Main results: LoopFormer compared with vanilla, fixed-loop, and early-exit Transformer baselines.">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
 
 
+
+  <!-- Layers vs. Loops -->
+  <section class="hero is-light is-small">
+    <div class="hero-body has-text-centered">
+      <h1 class="title is-2">
+        <span>Layers vs. Loops</span>
+      </h1>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container is-max-desktop">
-
       <div class="is-centered has-text-centered">
         <div class="column">
           <div class="content has-text-justified">
             <p>
-              The results for the 7B baselines and our PC-GRPO variants:
+              We compare <strong>LoopFormer</strong> with other depth-elastic baselines by varying the number of blocks
+              and loop steps under similar compute budgets. The figure below reports <strong>perplexity</strong> across
+              these settings.
             </p>
 
             <div class="has-text-centered">
-
               <figure class="image body-image">
-                <img src="./static/images/7b.png" alt="Table for the 7B baselines">
+                <img src="./static/images/perplexity.jpg"
+                  alt="Perplexity under different numbers of layers and loop steps.">
               </figure>
-
             </div>
 
             <p>
-              The results for the 3B baselines and our PC-GRPO variants:
+              The next figure compares <strong>zero-shot accuracy</strong> across 10 language reasoning benchmarks for
+              the
+              same compute-matched configurations.
             </p>
 
             <div class="has-text-centered">
-
               <figure class="image body-image">
-                <img src="./static/images/3b.png" alt="Table for the 3B baselines">
+                <img src="./static/images/reasoning.jpg"
+                  alt="Accuracy on 10 language reasoning tasks under different numbers of layers and loop steps.">
               </figure>
-
             </div>
-
 
           </div>
         </div>
       </div>
-
+    </div>
   </section>
+
+
+
+
+  <!-- Trajectories -->
+  <section class="hero is-light is-small">
+    <div class="hero-body has-text-centered">
+      <h1 class="title is-2">
+        <span>Trajectories</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="is-centered has-text-centered">
+        <div class="column">
+          <div class="content has-text-justified">
+            <p>
+              A key idea in <strong>LoopFormer</strong> is viewing iterative refinement as a <em>trajectory</em> in
+              representation space. Different time/step schedules (“trajectories”) exhibit distinct trade-offs: the
+              trajectory that minimizes <strong>perplexity</strong> is not always the one that maximizes
+              <strong>reasoning accuracy</strong>. The figure below compares these behaviors across a range of
+              trajectories.
+            </p>
+
+            <div class="has-text-centered">
+              <figure class="image body-image">
+                <img src="./static/images/trajectories.jpg"
+                  alt="Perplexity and reasoning accuracy across different LoopFormer trajectories.">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
 
 
