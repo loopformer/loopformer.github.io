@@ -1,26 +1,17 @@
-# PCGRPO
+# LoopFormer
 
-This is the repository that contains source code for the [PC-GRPO website](https://pcgrpo.github.io).
+This is the repository that contains source code for the [LoopFormer website](https://loopformer.github.io).
 
-If you find PC-GRPO useful for your work please cite:
+If you find LoopFormer useful for your work please cite:
 ```
-@misc{jeddi2025puzzlecurriculumgrpovisioncentric,
-    title         = {Puzzle Curriculum GRPO for Vision-Centric Reasoning},
-    author        = {Ahmadreza Jeddi and
-                     Hakki Can Karaimer and
-                     Hue Nguyen and
-                     Zhongling Wang and
-                     Ke Zhao and
-                     Javad Rajabi and
-                     Ran Zhang and
-                     Raghav Goyal and
-                     Babak Taati and
-                     Radek Grzeszczuk},
-    year          = {2025},
-    eprint        = {2512.14944},
-    archivePrefix = {arXiv},
-    primaryClass  = {cs.CV},
-    url           = {https://arxiv.org/abs/2512.14944},
+@misc{jeddi2026loopformerelasticdepthloopedtransformers,
+      title={LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation}, 
+      author={Ahmadreza Jeddi and Marco Ciccone and Babak Taati},
+      year={2026},
+      eprint={2602.11451},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2602.11451}, 
 }
 ```
 
