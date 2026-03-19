@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LoopFormer favicon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C8CFF"/>
+      <stop offset="100%" stop-color="#54D2FF"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7FBFF"/>
+      <stop offset="100%" stop-color="#CFEAFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0E152B"/>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)" opacity="0.18"/>
+  <path d="M39 43c8-10 20-15 34-14 12 1 22 6 29 16" fill="none" stroke="url(#stroke)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M88 39l15 7-11 13" fill="none" stroke="url(#stroke)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 86c-8 10-20 15-34 14-12-1-22-6-29-16" fill="none" stroke="url(#stroke)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 90l-15-7 11-13" fill="none" stroke="url(#stroke)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

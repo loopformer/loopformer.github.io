@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="description"
-    content="LoopFormer is an elastic-depth looped Transformer trained on variable-length trajectories, using time/step-size conditioning and a shortcut-consistency objective to enable budget-conditioned language modeling and latent reasoning without retraining.">
-  <meta name="keywords" content="LLM, Looped Transformers, Recursive, Language Modeling, Reasoning">
+    content="LoopFormer is an elastic-depth looped Transformer for budget-conditioned language modeling and latent reasoning, trained with trajectory conditioning and shortcut-consistency regularization.">
+  <meta name="keywords"
+    content="LoopFormer, looped transformers, latent reasoning, language modeling, adaptive compute, ICLR 2026">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LoopFormer</title>
-
+  <meta property="og:title"
+    content="LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation">
+  <meta property="og:description"
+    content="Accepted to ICLR 2026. LoopFormer enables budget-conditioned latent reasoning with elastic computational depth.">
+  <meta property="og:type" content="website">
+  <title>LoopFormer | ICLR 2026</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZW8BRTMS59"></script>
@@ -16,13 +21,14 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-ZW8BRTMS59');
   </script>
 
-
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
@@ -39,308 +45,324 @@
 </head>
 
 <body>
+  <nav class="topbar">
+    <div class="container is-max-desktop topbar-inner">
+      <a class="brand" href="#top">LoopFormer</a>
+      <div class="topbar-links">
+        <a href="#overview">Overview</a>
+        <a href="#results">Results</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
 
-
-  <section class="hero">
+  <section class="hero hero-loopformer" id="top">
     <div class="hero-body">
       <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning
-              via Shortcut Modulation (ICLR 2026)</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://armenjeddi.github.io/" target="_blank">Ahmadreza Jeddi</a><sup>1,2,3</sup>,</span>
-
-              <span class="author-block">
-                <a href="https://marcociccone.github.io/" target="_blank">Marco Ciccone</a><sup>1,2</sup>,</span>
-
-              <span class="author-block">
-                <a href="https://www.cs.toronto.edu/~taati/" target="_blank">Babak Taati</a><sup>1,2,3</sup></span>
-
+        <div class="hero-shell">
+          <div class="hero-copy has-text-centered">
+            <div class="eyebrow-row">
+              <span class="eyebrow-pill accepted-pill">Accepted at ICLR 2026</span>
+              <span class="eyebrow-pill muted-pill">Adaptive compute for LLMs</span>
             </div>
 
+            <h1 class="title publication-title">
+              LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation
+            </h1>
+
+            <p class="hero-summary">
+              LoopFormer trains looped Transformers on variable-length trajectories so the same model can reason under
+              different compute budgets, stay stable across shortcut schedules, and keep improving as budget grows.
+            </p>
+
             <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>University of Toronto,</span>
-              <span class="author-block"><sup>2</sup>Vector Institute,</span>
+              <span class="author-block">
+                <a href="https://armenjeddi.github.io/" target="_blank" rel="noopener">Ahmadreza
+                  Jeddi</a><sup>1,2,3</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://marcociccone.github.io/" target="_blank" rel="noopener">Marco
+                  Ciccone</a><sup>1,2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://www.cs.toronto.edu/~taati/" target="_blank" rel="noopener">Babak
+                  Taati</a><sup>1,2,3</sup>
+              </span>
+            </div>
+
+            <div class="is-size-6 publication-affiliations">
+              <span class="author-block"><sup>1</sup>University of Toronto</span>
+              <span class="dot-sep">•</span>
+              <span class="author-block"><sup>2</sup>Vector Institute</span>
+              <span class="dot-sep">•</span>
               <span class="author-block"><sup>3</sup>University Health Network</span>
             </div>
 
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2602.11451" class="external-link button is-normal is-rounded is-dark"
-                    target="_blank">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span>
+            <div class="publication-links hero-actions">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2602.11451" class="external-link button action-button is-rounded"
+                  target="_blank" rel="noopener">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://openreview.net/forum?id=RzYXb5YWBs"
+                  class="external-link button action-button is-rounded" target="_blank" rel="noopener">
+                  <span class="icon"><i class="far fa-comment-alt"></i></span>
+                  <span>OpenReview</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/armenjeddi/loopformer" class="external-link button action-button is-rounded"
+                  target="_blank" rel="noopener">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/collections/armenjeddi/loopformer"
+                  class="external-link button action-button is-rounded" target="_blank" rel="noopener">
+                  <span class="icon"><img src="./static/images/hf-logo.svg" alt="Hugging Face" class="hf-icon"></span>
+                  <span>Models</span>
+                </a>
+              </span>
+            </div>
+          </div>
 
-                <!-- Code Link. -->
-                <span class="link-block">
-                  <a href="https://github.com/armenjeddi/loopformer"
-                    class="external-link button is-normal is-rounded is-dark" target="_blank">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- HF Models -->
-                <span class="link-block">
-                  <a href="https://huggingface.co/collections/armenjeddi/loopformer"
-                    class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener">
-                    <span class="icon">
-                      <img src="./static/images/hf-logo.svg" alt="Hugging Face" class="hf-icon">
-                    </span>
-                    <span>Models</span>
-                  </a>
-                </span>
-
-
+          <div class="hero-figure-card">
+            <div class="hero-figure-header">
+              <div>
+                <p class="card-kicker">Method snapshot</p>
+                <h2 class="figure-title">Time-aware shortcuts make looped depth elastic</h2>
+              </div>
+            </div>
+            <figure class="image hero-image-wrap">
+              <img src="./static/images/method.PNG" alt="LoopFormer method overview">
+            </figure>
+            <div class="mini-feature-grid">
+              <div class="mini-feature-card">
+                <h3>Trajectory conditioning</h3>
+                <p>Each loop step sees both internal time <span class="math">t</span> and step size <span
+                    class="math">Δt</span>.</p>
+              </div>
+              <div class="mini-feature-card">
+                <h3>Shortcut consistency</h3>
+                <p>Short routes are aligned to full routes so reduced-budget runs remain informative.</p>
+              </div>
+              <div class="mini-feature-card">
+                <h3>Budget-conditioned inference</h3>
+                <p>Choose the compute budget at test time without retraining the model.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
   </section>
 
-  <section class="hero teaser">
+  <section class="section compact-section" id="overview">
     <div class="container is-max-desktop">
-      <div class="hero-body has-text-centered">
+      <div class="section-heading has-text-centered">
+        <p class="section-kicker">Overview</p>
+        <h2 class="title is-2">Why LoopFormer matters</h2>
+      </div>
 
-        <!-- Teaser image -->
-        <figure class="image">
-          <img src="./static/images/method.PNG" alt="PC-GRPO method teaser">
+      <div class="cards-grid cards-grid-three">
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+          <h3>Elastic depth</h3>
+          <p>Standard looped models are usually trained at one fixed unroll depth. LoopFormer is trained to operate
+            across variable-length trajectories.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fas fa-route"></i></div>
+          <h3>Stable shortcut paths</h3>
+          <p>Coarser schedules can approximate finer ones, letting the model take larger jumps without drifting or
+            collapsing.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Compute-aware reasoning</h3>
+          <p>Inference can be adapted to a chosen budget, trading cost and quality smoothly instead of being locked to a
+            single setting.</p>
+        </article>
+      </div>
+
+      <div class="content-card prose-card">
+        <div class="content has-text-justified paper-prose">
+          <p>
+            Looped (recurrent) Transformers are an efficient alternative to deep non-shared stacks, but in practice
+            they are almost always trained and evaluated with a <em>fixed</em> number of unrolls. As a result,
+            performance often collapses when running at shorter or longer depths—making looped models far less
+            <em>compute-elastic</em> than they should be.
+          </p>
+
+          <p>
+            <strong>LoopFormer</strong> treats iterative refinement as a <em>trajectory</em> in representation space.
+            Each loop step is conditioned on internal time <span class="math">t</span> and step size <span
+              class="math">Δt</span>, so
+            coarser schedules can mimic finer-grained ones with fewer steps.
+          </p>
+
+          <p>
+            Training uses a <em>shortcut-consistency</em> objective that aligns shorter routes to the final
+            representation of the full route. At inference time, users choose a budget <span class="math">M ≤ L</span>
+            and a schedule, and the model scales gracefully with compute—without retraining.
+          </p>
+        </div>
+
+        <figure class="image framed-figure body-figure">
+          <img src="./static/images/algos.jpg" alt="LoopFormer training and inference algorithms">
+          <figcaption>Train-time shortcut alignment and budget-conditioned inference for variable-length loop
+            trajectories.</figcaption>
         </figure>
-
-        <h2 class="subtitle has-text-centered" style="margin-top: 1.25rem;">
-          <span class="dnerf">LoopFormer</span> turns a standard Transformer into a step-modulated looped model via
-          shortcut updates,
-          enabling adaptive compute and stronger reasoning without increasing depth.
-        </h2>
       </div>
     </div>
   </section>
 
-
-  <!-- Overview (~ Abstract & Intro ) -->
-  <section class="hero is-light is-small">
-    <div class="hero-body has-text-centered">
-      <h1 class="title is-2">
-        <span class="">Overview</span>
-      </h1>
-    </div>
-  </section>
-
-
-
-  <section class="section">
+  <section class="section alt-section" id="results">
     <div class="container is-max-desktop">
-      <div class="is-centered has-text-centered">
-        <div class="column">
-          <div class="content has-text-justified" style="margin-top: 1rem;">
-            <p>
-              Looped (recurrent) Transformers are an efficient alternative to deep non-shared stacks, but in practice
-              they
-              are almost always trained and evaluated with a <em>fixed</em> number of unrolls. As a result, performance
-              often collapses when running at shorter or longer depths—making looped models far less
-              <em>compute-elastic</em>
-              than they should be.
-            </p>
+      <div class="section-heading has-text-centered">
+        <p class="section-kicker">Results</p>
+        <h2 class="title is-2">Strong performance across budgets</h2>
+      </div>
 
-            <p>
-              We present <strong>LoopFormer</strong>, a shortcut-modulated looped language model for
-              <em>budget-conditioned</em> inference. LoopFormer treats iterative refinement as a <em>trajectory</em> in
-              representation space and conditions each loop step on internal time <span class="math">t</span> and step
-              size
-              <span class="math">&Delta;t</span> (“jumps”), so coarser schedules can approximate fine-grained ones with
-              fewer
-              steps.
-            </p>
-
-            <p>
-              Training uses a <em>shortcut-consistency</em> objective that aligns shorter routes to the full-route final
-              representations (self-distillation within the loop). At inference, users choose a budget
-              <span class="math">M &le; L</span> and a step schedule, and LoopFormer scales smoothly with
-              compute—without
-              retraining or late-step stagnation. The following shows the train and inference algorithms:
-            </p>
-
-            <div class="has-text-centered">
-
-              <figure class="image body-image">
-                <img src="./static/images/algos.jpg" alt="LoopFormer train & inference algorithms">
-              </figure>
-
-            </div>
-
-
-          </div>
+      <div class="content-card split-card">
+        <div class="split-copy">
+          <h3>Main benchmark comparison</h3>
+          <p>
+            LoopFormer is compared against vanilla non-looped Transformers, fixed-depth looped models, and adaptive
+            early-exit baselines.
+            The main takeaway is simple: making looped depth explicitly budget-aware improves the quality/compute
+            trade-off rather than only the peak setting.
+          </p>
+          <ul>
+            <li>Stronger behavior under aggressive compute constraints</li>
+            <li>Smoother scaling as more loop budget becomes available</li>
+            <li>A cleaner path to practical compute-adaptive language modeling</li>
+          </ul>
         </div>
+        <figure class="image framed-figure split-figure">
+          <img src="./static/images/main_results.jpg"
+            alt="LoopFormer compared with vanilla, fixed-loop, and early-exit Transformer baselines.">
+          <figcaption>Main results across perplexity and reasoning-oriented evaluation settings.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-
-  <!-- Main Results-->
-  <section class="hero is-light is-small">
-    <div class="hero-body has-text-centered">
-      <h1 class="title is-2">
-        <span>Main Results</span>
-      </h1>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section compact-section" id="analysis">
     <div class="container is-max-desktop">
-      <div class="is-centered has-text-centered">
-        <div class="column">
-          <div class="content has-text-justified">
-            <p>
-              The table below compares <strong>LoopFormer</strong> against a range of baselines, including
-              <em>vanilla</em> (non-looped) Transformers, <em>fixed-depth</em> looped Transformers, and adaptive
-              early-exit methods.
-            </p>
+      <div class="section-heading has-text-centered">
+        <p class="section-kicker">Analysis</p>
+        <h2 class="title is-2">What changes as depth and trajectories vary?</h2>
+      </div>
 
-            <div class="has-text-centered">
-              <figure class="image body-image">
-                <img src="./static/images/main_results.jpg"
-                  alt="Main results: LoopFormer compared with vanilla, fixed-loop, and early-exit Transformer baselines.">
-              </figure>
-            </div>
-          </div>
+      <div class="content-card analysis-card">
+        <div class="analysis-copy">
+          <h3>Layers vs. loops</h3>
+          <p>
+            Under similar compute budgets, LoopFormer remains competitive while varying the number of blocks and loop
+            steps.
+            The plots below highlight two complementary views: language modeling quality through perplexity, and
+            zero-shot
+            reasoning performance across 10 language reasoning benchmarks.
+          </p>
         </div>
+
+        <div class="figure-grid two-up">
+          <figure class="image framed-figure">
+            <img src="./static/images/perplexity.jpg"
+              alt="Perplexity under different numbers of layers and loop steps.">
+            <figcaption>Perplexity across compute-matched block/loop configurations.</figcaption>
+          </figure>
+          <figure class="image framed-figure">
+            <img src="./static/images/reasoning.jpg"
+              alt="Accuracy on 10 language reasoning tasks under different numbers of layers and loop steps.">
+            <figcaption>Zero-shot reasoning accuracy under the same compute-matched settings.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="content-card split-card trajectories-card">
+        <div class="split-copy">
+          <h3>Trajectory behavior</h3>
+          <p>
+            A core idea in LoopFormer is that iterative refinement follows a trajectory in representation space.
+            Different shortcut schedules produce different trade-offs: the route that minimizes perplexity is not always
+            the one that maximizes reasoning accuracy.
+          </p>
+          <p>
+            This makes trajectory design a real control knob for deployment. LoopFormer exposes that knob directly,
+            instead of hiding it behind a single fixed-depth operating point.
+          </p>
+        </div>
+        <figure class="image framed-figure split-figure">
+          <img src="./static/images/trajectories.jpg"
+            alt="Perplexity and reasoning accuracy across different LoopFormer trajectories.">
+          <figcaption>Different loop trajectories lead to different quality/compute trade-offs.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-
-
-
-  <!-- Layers vs. Loops -->
-  <section class="hero is-light is-small">
-    <div class="hero-body has-text-centered">
-      <h1 class="title is-2">
-        <span>Layers vs. Loops</span>
-      </h1>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section compact-section" id="bibtex">
     <div class="container is-max-desktop">
-      <div class="is-centered has-text-centered">
-        <div class="column">
-          <div class="content has-text-justified">
-            <p>
-              We compare <strong>LoopFormer</strong> with other depth-elastic baselines by varying the number of blocks
-              and loop steps under similar compute budgets. The figure below reports <strong>perplexity</strong> across
-              these settings.
-            </p>
-
-            <div class="has-text-centered">
-              <figure class="image body-image">
-                <img src="./static/images/perplexity.jpg"
-                  alt="Perplexity under different numbers of layers and loop steps.">
-              </figure>
-            </div>
-
-            <p>
-              The next figure compares <strong>zero-shot accuracy</strong> across 10 language reasoning benchmarks for
-              the
-              same compute-matched configurations.
-            </p>
-
-            <div class="has-text-centered">
-              <figure class="image body-image">
-                <img src="./static/images/reasoning.jpg"
-                  alt="Accuracy on 10 language reasoning tasks under different numbers of layers and loop steps.">
-              </figure>
-            </div>
-
+      <div class="content-card bibtex-card">
+        <div class="bibtex-header">
+          <div>
+            <p class="section-kicker left-kicker">Citation</p>
+            <h2 class="title is-3 bibtex-title">BibTeX</h2>
           </div>
+          <button class="button is-rounded bibtex-copy" onclick="copyBibtex()">
+            <span class="icon"><i class="far fa-copy"></i></span>
+            <span id="copy-label">Copy</span>
+          </button>
         </div>
+        <pre><code id="bibtex-block">@inproceedings{jeddi2026loopformer,
+  title     = {LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation},
+  author    = {Jeddi, Ahmadreza and Ciccone, Marco and Taati, Babak},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=RzYXb5YWBs}
+}</code></pre>
       </div>
     </div>
   </section>
 
-
-
-
-  <!-- Trajectories -->
-  <section class="hero is-light is-small">
-    <div class="hero-body has-text-centered">
-      <h1 class="title is-2">
-        <span>Trajectories</span>
-      </h1>
-    </div>
-  </section>
-
-  <section class="section">
+  <footer class="footer site-footer">
     <div class="container is-max-desktop">
-      <div class="is-centered has-text-centered">
-        <div class="column">
-          <div class="content has-text-justified">
-            <p>
-              A key idea in <strong>LoopFormer</strong> is viewing iterative refinement as a <em>trajectory</em> in
-              representation space. Different time/step schedules (“trajectories”) exhibit distinct trade-offs: the
-              trajectory that minimizes <strong>perplexity</strong> is not always the one that maximizes
-              <strong>reasoning accuracy</strong>. The figure below compares these behaviors across a range of
-              trajectories.
-            </p>
-
-            <div class="has-text-centered">
-              <figure class="image body-image">
-                <img src="./static/images/trajectories.jpg"
-                  alt="Perplexity and reasoning accuracy across different LoopFormer trajectories.">
-              </figure>
-            </div>
-          </div>
+      <div class="footer-shell">
+        <div>
+          <h3>LoopFormer</h3>
+          <p>Elastic-depth looped Transformers for budget-conditioned latent reasoning.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://arxiv.org/abs/2602.11451" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://openreview.net/forum?id=RzYXb5YWBs" target="_blank" rel="noopener">OpenReview</a>
+          <a href="https://github.com/armenjeddi/loopformer" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://huggingface.co/collections/armenjeddi/loopformer" target="_blank" rel="noopener">Models</a>
         </div>
       </div>
-    </div>
-  </section>
-
-
-
-
-
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{jeddi2026loopformerelasticdepthloopedtransformers,
-        title={LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation}, 
-        author={Ahmadreza Jeddi and Marco Ciccone and Babak Taati},
-        year={2026},
-        eprint={2602.11451},
-        archivePrefix={arXiv},
-        primaryClass={cs.CL},
-        url={https://arxiv.org/abs/2602.11451}, 
-      }
-      </code></pre>
-    </div>
-  </section>
-
-
-
-  <footer class="footer">
-    <div class="container">
-
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              The website template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">NeRFies</a>.
-            </p>
-          </div>
-        </div>
-      </div>
+      <p class="template-credit">
+        Inspired by the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank"
+          rel="noopener">NeRFies</a> template.
+      </p>
     </div>
   </footer>
 
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById('bibtex-block').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = document.getElementById('copy-label');
+        label.textContent = 'Copied';
+        setTimeout(() => { label.textContent = 'Copy'; }, 1400);
+      });
+    }
+  </script>
 </body>
 
 </html>
